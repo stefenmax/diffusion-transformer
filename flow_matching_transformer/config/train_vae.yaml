@@ -1,0 +1,9 @@
+x0_folder: /code/rectified-flow/datasets/inpainting/train_inpainting
+x1_folder: /code/rectified-flow/datasets/inpainting/train
+batch_size: 48
+epochs: 101
+lr: 1e-4
+device: cuda:1
+save_path: ./checkpoints/vae_thin_B
+batch_print_interval: 50
+checkpoint_save_interval: 5

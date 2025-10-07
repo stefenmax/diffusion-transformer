@@ -1,0 +1,9 @@
+x0_folder: /code/rectified-flow/datasets/translation/edge2handbags_64/train/LQ
+x1_folder: /code/rectified-flow/datasets/translation/edge2handbags_64/train/HQ
+batch_size: 48
+epochs: 101
+lr: 1e-4
+device: cuda:0
+save_path: ./checkpoints/vae_edge2handbags_64_B
+batch_print_interval: 50
+checkpoint_save_interval: 5

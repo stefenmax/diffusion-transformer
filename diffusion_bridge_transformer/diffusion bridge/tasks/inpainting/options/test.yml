@@ -1,0 +1,46 @@
+name: unidb_small_patch4_256_vae_test
+suffix: ~  # add suffix to saved images
+model: denoising
+distortion: inpaint
+gpu_ids: [6]
+
+sde:
+  lambda_square: 30
+  T: 100
+
+  solver_step: 20 # steps for unidb-solver: 5, 10, 20, 25, 50, 100
+  method: data-solver-1 # method for solver: euler, noise-solver-1, noise-solver-2, data-solver-1, data-solver-2
+  solver_type: sde # sde/mean-ode
+  schedule: cosine # linear, cosine
+  eps: 0.005
+  gamma: !!float 1e7 # 1e6, 1e7, 1e8
+  
+degradation:
+  # for super-resolution
+  scale: 4
+
+  # for inpainting
+  mask_root: /data/zkz/UniDB-plusplus/celebahq256_imgs/gt_keep_masks/thin
+
+datasets:
+  test1:
+    name: Val_Dataset
+    mode: GT
+    dataroot_GT: /data/zkz/UniDB-plusplus/celebahq256_imgs/valid
+
+#### network structures
+network_G:
+  which_model_G: ConditionalDiT
+  setting:
+    in_nc: 4  # Changed from 3 to 4 for VAE latent space
+    out_nc: 4  # Changed from 3 to 4 for VAE latent space
+    input_size: 32  # Changed from 256 to 32 for VAE latent space (256/8=32)
+    patch_size: 4
+    hidden_size: 384
+    depth: 4
+    num_heads: 4
+    mlp_ratio: 4.0
+
+#### path
+path:
+  pretrain_model_G: /data/zkz/UniDB_transformer/experiments/inpainting/unidb_small_patch4_256_vae/models/300000_G.pth
